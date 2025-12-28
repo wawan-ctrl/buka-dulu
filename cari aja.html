@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pelukan Virtual 🤗</title>
+
+  <style>
+    :root {
+      --bg: #fff7ed;
+      --card: #ffffff;
+      --text: #fb7185;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f9a8d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: all .3s ease;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: "Comic Sans MS", cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 36px 28px;
+      border-radius: 26px;
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    }
+
+    h1 {
+      color: var(--text);
+      margin-bottom: 28px;
+      font-size: 1.9rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+
+    #yesBtn {
+      background: #22c55e;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background: #ef4444;
+      position: relative;
+    }
+
+    img {
+      display: none;
+      width: 170px;
+      margin-top: 24px;
+      animation: pop .5s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .toggle {
+      margin-top: 22px;
+      font-size: 14px;
+      cursor: pointer;
+      opacity: .75;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>kamu mau ngga jadi pacar aku? 🤗</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Mau 🤗</button>
+      <button id="noBtn">Nggak 🙈</button>
+    </div>
+
+    <img id="gif" src="https://media.tenor.com/Y5r1d0W7z1QAAAAi/hug-bear.gif" alt="Peluk Virtual">
+
+    <div class="toggle" onclick="toggleMode()">🌙 / ☀️ Mode</div>
+  </div>
+
+  <audio id="sound" src="https://www.fesliyanstudios.com/play-mp3/438" preload="auto"></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const gif = document.getElementById("gif");
+    const sound = document.getElementById("sound");
+
+    function kabur() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", kabur);
+    noBtn.addEventListener("touchstart", kabur);
+
+    yesBtn.addEventListener("click", () => {
+      gif.style.display = "block";
+      sound.play();
+      confetti();
+      alert("YEAYYY AKHIRNYAA KITA PACARAN 🤗");
+    });
+
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+    }
+
+    function confetti() {
+      for (let i = 0; i < 30; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * window.innerWidth + "px";
+        c.style.background = `hsl(${Math.random()*360},80%,70%)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 2000);
+      }
+    }
+  </script>
+
+</body>
+</html>
